@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cairo: "Cairo", system-ui, -apple-system, sans-serif;
+  --color-brand-pink: #FF3D81;
+  --color-brand-purple: #8B5CF6;
+  --color-brand-cyan: #22B8CF;
+  --color-brand-blue: #3B82F6;
+  --color-surface-deep: #0F061C;
+  --color-surface-base: #160A2B;
+  --color-surface-card: #21153B;
+  --color-surface-elevated: #2B1C4A;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-cairo);
+    background-color: #0f061c;
+    color: #ffffff;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-cairo);
+  }
+}
+
+.app-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(139, 92, 246, 0.38), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 15% 15%, rgba(255, 61, 129, 0.2), transparent 55%),
+    radial-gradient(ellipse 65% 50% at 85% 90%, rgba(59, 130, 246, 0.14), transparent 55%),
+    linear-gradient(180deg, #1b0c36 0%, #130824 52%, #0c0416 100%);
+}
+
+.btn-gradient-primary {
+  background: linear-gradient(90deg, #FF3D81 0%, #8B5CF6 100%);
+  box-shadow: 0 10px 28px -8px rgba(255, 61, 129, 0.45);
+}
+
+.btn-gradient-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 32px -6px rgba(255, 61, 129, 0.58);
+}
+
+.btn-gradient-online {
+  background: linear-gradient(135deg, #FF3D81 0%, #E14594 55%, #C056CC 100%);
+  box-shadow: 0 16px 36px -14px rgba(255, 61, 129, 0.55);
+}
+
+.btn-gradient-offline {
+  background: linear-gradient(135deg, #2BC8D9 0%, #3182CE 60%, #4F46E5 100%);
+  box-shadow: 0 16px 36px -14px rgba(49, 130, 206, 0.55);
+}
+
+.card-glass {
+  background: rgba(31, 20, 56, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  backdrop-filter: blur(14px);
+}
+
+.card-glass-pink {
+  background: rgba(36, 18, 52, 0.84);
+  border: 1.5px solid rgba(255, 61, 129, 0.65);
+  box-shadow: 0 0 28px -10px rgba(255, 61, 129, 0.4);
+}
+
+.active-turn-ring {
+  border: 2.5px solid #FF3D81;
+  box-shadow: 0 0 22px -2px rgba(255, 61, 129, 0.6), inset 0 0 14px rgba(255, 61, 129, 0.25);
+}
+
+.golden-coin {
+  background: conic-gradient(from 180deg at 50% 50%, #FDE047, #F59E0B, #FEF08A, #D97706, #FBBF24, #FDE047);
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes coinShimmer {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50% { filter: brightness(1.18); transform: scale(1.06); }
+}
+
+.golden-coin-animated {
+  animation: coinShimmer 3.2s ease-in-out infinite;
+}
+
+.black-coin {
+  background: conic-gradient(from 180deg at 50% 50%, #27272A, #09090B, #3F3F46, #18181B, #52525B, #09090B);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 8px rgba(244, 63, 94, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-screen-enter {
+  animation: screenEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen-enter,
+  .golden-coin-animated {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 61, 129, 0.5);
+}
+
+.safe-pb {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}

@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public profile of a player without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "playerCode": { "type": "string", "minLength": 8, "maxLength": 10, "pattern": "^#[A-Z]{2}-[0-9]{5}$" },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "avatarColor": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["male", "female"] },
+        "bio": { "type": "string", "maxLength": 220 },
+        "isAdult18": { "type": "boolean" },
+        "onboardingComplete": { "type": "boolean" },
+        "gamesPlayed": { "type": "number" },
+        "friendsCount": { "type": "number" },
+        "daresCompleted": { "type": "number" },
+        "points": { "type": "number" },
+        "reputationBadge": { "type": "boolean" },
+        "respectScore": { "type": "number" },
+        "isOnline": { "type": "boolean" },
+        "moderationStatus": { "type": "string", "enum": ["active", "warned", "suspended_3d", "banned", "pending_review"] },
+        "warningCount": { "type": "number" },
+        "severeWarningCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "playerCode", "avatarColor", "gamesPlayed", "friendsCount", "daresCompleted", "points", "reputationBadge", "respectScore", "isOnline", "moderationStatus", "warningCount", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII and safety preferences isolated to the owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "isAge18Verified": { "type": "boolean" },
+        "monitoringConsent": { "type": "boolean" },
+        "mutedSounds": { "type": "boolean" },
+        "vibrationEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "isAge18Verified", "monitoringConsent", "mutedSounds", "vibrationEnabled", "updatedAt"]
+    },
+    "PlayerCodeLookup": {
+      "title": "PlayerCodeLookup",
+      "description": "Exact ID lookup record for finding friends by unique player code.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "playerCode": { "type": "string", "pattern": "^#[A-Z]{2}-[0-9]{5}$" },
+        "avatarColor": { "type": "string", "maxLength": 20 },
+        "photoUrl": { "type": "string", "maxLength": 40000 },
+        "gender": { "type": "string", "enum": ["male", "female"] },
+        "bio": { "type": "string", "maxLength": 220 },
+        "reputationBadge": { "type": "boolean" },
+        "isOnline": { "type": "boolean" }
+      },
+      "required": ["uid", "displayName", "playerCode", "avatarColor", "reputationBadge", "isOnline"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request sent between two users.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fromName": { "type": "string", "maxLength": 50 },
+        "fromCode": { "type": "string", "maxLength": 12 },
+        "fromColor": { "type": "string", "maxLength": 20 },
+        "fromBadge": { "type": "boolean" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "toName": { "type": "string", "maxLength": 50 },
+        "toCode": { "type": "string", "maxLength": 12 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "fromName", "fromCode", "toUid", "status", "createdAt", "updatedAt"]
+    },
+    "OnlineRoom": {
+      "title": "OnlineRoom",
+      "description": "Multiplayer room for 2 to 4 players.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostUid": { "type": "string", "maxLength": 128 },
+        "level": { "type": "string", "enum": ["normal", "embarrassing", "very_embarrassing_18", "married_18"] },
+        "mode": { "type": "string", "enum": ["chat", "video"] },
+        "status": { "type": "string", "enum": ["lobby", "playing", "finished"] },
+        "round": { "type": "number" },
+        "currentTurnUid": { "type": "string", "maxLength": 128 },
+        "currentCardType": { "type": "string", "enum": ["truth", "dare", "none"] },
+        "currentCardText": { "type": "string", "maxLength": 450 },
+        "currentCardSource": { "type": "string", "enum": ["ai", "bank"] },
+        "dareSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "hostUid", "level", "mode", "status", "round", "currentCardType", "currentCardText", "currentCardSource", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Moderated room chat message.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 50 },
+        "senderColor": { "type": "string", "maxLength": 20 },
+        "senderBadge": { "type": "boolean" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "kind": { "type": "string", "enum": ["chat", "system", "answer", "dare"] },
+        "moderationVerdict": { "type": "string", "enum": ["safe", "flagged"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "text", "kind", "moderationVerdict", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User or AI safety report routed to server/admin review.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "reportedUid": { "type": "string", "maxLength": 128 },
+        "reportedName": { "type": "string", "maxLength": 50 },
+        "roomId": { "type": "string", "maxLength": 64 },
+        "reason": { "type": "string", "enum": ["nudity", "profanity", "threat", "underage", "other"] },
+        "details": { "type": "string", "maxLength": 500 },
+        "urgent": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["user", "ai_camera", "ai_chat"] },
+        "status": { "type": "string", "enum": ["open", "reviewed", "action_taken", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reportedUid", "reportedName", "reason", "urgent", "source", "status", "createdAt"]
+    },
+    "Appeal": {
+      "title": "Appeal",
+      "description": "Appeal submitted by a suspended or banned user.",
+      "type": "object",
+      "properties": {
+        "userUid": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 50 },
+        "userCode": { "type": "string", "maxLength": 12 },
+        "moderationStatus": { "type": "string", "enum": ["suspended_3d", "banned", "pending_review"] },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userUid", "userName", "moderationStatus", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Public player profiles (no email/PII)."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "UserPrivate" },
+      "description": "Private user settings, blocked list, consent, and email."
+    },
+    "/player_codes/{code}": {
+      "schema": { "$ref": "PlayerCodeLookup" },
+      "description": "Unique player ID lookup records."
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "FriendRequest" },
+      "description": "Friend request documents."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "OnlineRoom" },
+      "description": "Online multiplayer rooms (2-4 players)."
+    },
+    "/rooms/{roomId}/players/{playerUid}": {
+      "schema": "RoomPlayer",
+      "description": "Active players inside a room."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "RoomMessage" },
+      "description": "Moderated room chat messages."
+    },
+    "/rooms/{roomId}/signals/{signalId}": {
+      "schema": "WebRTCSignal",
+      "description": "Ephemeral WebRTC offer/answer/ICE signals."
+    },
+    "/game_invites/{inviteId}": {
+      "schema": "GameInvite",
+      "description": "Direct game invitations."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "ModerationReport" },
+      "description": "Safety reports for admin review."
+    },
+    "/appeals/{appealId}": {
+      "schema": { "$ref": "Appeal" },
+      "description": "Moderation appeals."
+    }
+  }
+}

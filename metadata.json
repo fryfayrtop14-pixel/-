@@ -1,0 +1,11 @@
+{
+  "name": "صراحة وعقاب",
+  "description": "لعبة صراحة وعقاب باللهجة المصرية — أوفلاين وأونلاين، أسئلة وعقاب بالذكاء الاصطناعي، شات وكاميرا 2×2، قائمة أصدقاء، ونظام أمان ومراقبة متكامل.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
